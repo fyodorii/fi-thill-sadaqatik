@@ -255,7 +255,7 @@ document.querySelectorAll('.js-price').forEach(e => e.textContent = CONFIG.price
 const methods = [];
 const btns = [];
 if (CONFIG.moyasar) { btns.push(`<a class="btn btn-gold" href="${CONFIG.moyasar}" rel="noopener">ادفع بمدى أو Apple Pay أو STC Pay</a>`); methods.push('مدى', 'Apple Pay', 'STC Pay'); }
-if (CONFIG.gumroad) { btns.push(`<a class="btn ${CONFIG.moyasar ? 'btn-line' : 'btn-gold'} gumroad-button" href="${CONFIG.gumroad}" data-gumroad-overlay-checkout="true">${CONFIG.moyasar ? 'ادفع بالبطاقة الدولية أو PayPal' : 'اشترِ الكتاب الآن'}</a>`); methods.push('فيزا', 'ماستركارد', 'Apple Pay', 'Google Pay'); }
+if (CONFIG.gumroad) { btns.push(`<a class="btn ${CONFIG.moyasar ? 'btn-line' : 'btn-gold'}" href="${CONFIG.gumroad}" data-gumroad-overlay-checkout="true">${CONFIG.moyasar ? 'ادفع بالبطاقة الدولية أو PayPal' : 'اشترِ الكتاب الآن'}</a>`); methods.push('فيزا', 'ماستركارد', 'Apple Pay', 'Google Pay'); }
 if (!btns.length) btns.push('<span class="btn btn-gold soon">البيع يبدأ قريبًا</span>');
 document.querySelectorAll('.js-buttons').forEach(e => e.innerHTML = btns.join(''));
 const uniq = [...new Set(methods)];
