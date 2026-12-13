@@ -449,6 +449,14 @@ body{background:
 .final .price span{color:#cfe0d8}
 footer{background:#06201c}
 .mbar{background:rgba(10,42,38,.97)}
+
+/* إصلاح أبعاد الصور والفيديو: لا تمديد ولا فراغ */
+img,video{height:auto}
+.cover{height:auto;aspect-ratio:700/993;object-fit:cover}
+.final img{height:auto;aspect-ratio:700/993;object-fit:cover}
+.samples img{height:auto}
+.video-box{line-height:0}
+.video-box video{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;display:block}
 </style>
 </head>
 <body>
