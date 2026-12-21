@@ -327,7 +327,7 @@ footer .fb{font-family:Ruqaa,serif;font-size:24px;color:var(--gold-lt);display:b
 footer a{color:var(--gold);border-bottom:1px solid rgba(201,165,92,.4)}
 footer a:hover{color:var(--gold-lt)}
 footer .fl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:15px}
-footer .cr{margin-top:16px;font-size:14px;color:#6d857c}
+footer .cr{margin-top:16px;font-size:14px;color:#859e93}
 @media(max-width:899px){footer{padding-bottom:calc(104px + env(safe-area-inset-bottom))}}
 
 /* ---------- sticky mobile bar ---------- */
@@ -365,7 +365,7 @@ footer .cr{margin-top:16px;font-size:14px;color:#6d857c}
   --deep:#0a2a26;--deep-2:#0f3d35;--emerald:#0e5a45;--emerald-lt:#17805f;
   --gold:#c08a3e;--gold-lt:#e9c883;--gold-dp:#96682a;
   --paper:#fbf7ee;--paper-2:#f3ead9;--card:#fffdf8;
-  --ink:#17231f;--ink-2:#3d4a43;--muted:#64736a;
+  --ink:#17231f;--ink-2:#3d4a43;--muted:#5d6b63;
   --line:#e6d9bd;--line-dk:rgba(192,138,62,.32);
   --r:22px;--r-sm:16px;
   --shadow:0 1px 2px rgba(23,35,31,.05),0 14px 34px -14px rgba(10,42,38,.18);
@@ -389,7 +389,13 @@ body{background:
 .btn-gold{background:linear-gradient(150deg,var(--emerald-lt),var(--emerald) 55%,var(--deep-2));
   color:#fff;box-shadow:0 14px 30px -10px rgba(14,90,69,.55),inset 0 0 0 1px rgba(233,200,131,.55)}
 .btn-gold:hover{box-shadow:0 20px 38px -12px rgba(14,90,69,.6),inset 0 0 0 1px rgba(233,200,131,.8)}
-.btn-line{color:var(--gold-lt);box-shadow:inset 0 0 0 1.5px var(--gold)}
+/* الزر الثانوي على الخلفيات الفاتحة: أخضر على عاجي */
+.btn-line{color:var(--emerald);box-shadow:inset 0 0 0 1.5px var(--gold-dp);background:#fffdf8}
+.btn-line:hover{background:rgba(14,90,69,.08);color:var(--deep)}
+/* وداخل الأقسام الداكنة يبقى ذهبيًا فاتحًا */
+.dark .btn-line,.final .btn-line{color:var(--gold-lt);background:transparent;
+  box-shadow:inset 0 0 0 1.5px var(--gold)}
+.dark .btn-line:hover,.final .btn-line:hover{background:rgba(233,200,131,.14);color:#fff}
 /* hero: light editorial, arch cover */
 .hero{color:var(--ink);background:
   radial-gradient(1000px 560px at 82% 0%,rgba(233,200,131,.5),transparent 68%),
@@ -487,8 +493,8 @@ img,video{height:auto}
       <div class="buy js-buttons"><a class="btn btn-gold" href="https://youefoi.gumroad.com/l/xatajj" data-gumroad-overlay-checkout="true">اشترِ الكتاب الآن</a></div>
       <div class="pay-icons js-icons"><span>فيزا</span><span>ماستركارد</span><span>Apple Pay</span><span>Google Pay</span></div>
       <p class="note">يصلك رابط التحميل على بريدك مباشرة بعد إتمام الدفع، ويُقرأ بوضوح على الجوال والحاسب.</p>
-      <p class="note" aria-label="تقييم القراء خمسة من خمسة من مراجعتين على Gumroad"><span aria-hidden="true">★★★★★</span> تقييم القراء ٥٫٠ من مراجعتين على Gumroad</p>
-      <div class="pay-icons" aria-label="مزايا الكتاب"><span>٤٠ صفحة</span><span>٧ فصول</span><span>تسليم فوري</span><span>مناسب للجوال</span></div>
+      <p class="note"><span aria-hidden="true">★★★★★</span> تقييم القراء ٥٫٠ من مراجعتين على Gumroad</p>
+      <div class="pay-icons" role="list" aria-label="مزايا الكتاب"><span role="listitem">٤٠ صفحة</span><span role="listitem">٧ فصول</span><span role="listitem">تسليم فوري</span><span role="listitem">مناسب للجوال</span></div>
     </div>
     <div class="cover-stage">
       <img class="cover" src="img/cover.jpg" alt="غلاف كتاب في ظل صدقتك" width="700" height="993" fetchpriority="high">
@@ -717,7 +723,7 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
         rv.splice(k, 1);
       }
     }
-    if (!rv.length) removeEventListener('scroll', onScroll);
+    if (!rv.length) { removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); removeEventListener('load', onScroll); }
   };
   const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(sweep); } };
   addEventListener('scroll', onScroll, { passive: true });
