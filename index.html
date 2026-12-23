@@ -485,6 +485,94 @@ body{font-family:Alexandria,Amiri,sans-serif;font-size:clamp(16px,2vw,17.5px);li
 .price b{font-family:Alexandria,sans-serif;font-weight:800}
 .btn,button{font-weight:700}
 .hadith blockquote{font-family:Amiri,serif}
+
+/* ---------- colors & cards (inspired by athkarapp.com) ---------- */
+:root{
+  --ink:#0e2233;--ink-2:#47596a;--muted:#6f8193;
+  --sky:#f2f9fe;--sky-2:#d3ecfb;--bd:#d5e6f2;
+  --a-blue:#006f96;--a-blue-bg:#ddf1fa;--a-green:#2f7a4c;--a-green-bg:#e0f1e6;
+  --a-gold:#8a6420;--a-gold-bg:#f6ead2;--a-plum:#9a4f8e;--a-plum-bg:#f2e2ef;
+  --card:#fff;--line:var(--bd);--r:26px;--r-sm:20px;
+  --shadow:none;
+}
+body{background:#fff;color:var(--ink)}
+.top{background:rgba(255,255,255,.9);border-bottom:1px solid var(--bd)}
+.top.scrolled{background:rgba(255,255,255,.97);box-shadow:0 8px 24px -18px rgba(14,34,51,.35)}
+.brand{color:var(--ink)}
+.nav a{color:var(--ink-2)}
+.nav a:hover{color:var(--a-blue);background:var(--a-blue-bg)}
+.btn{border-radius:999px}
+.btn-gold{background:var(--a-green);color:#fff;box-shadow:0 10px 24px -12px rgba(47,122,76,.7)}
+.btn-gold:hover{background:#28693f;box-shadow:0 14px 28px -12px rgba(47,122,76,.75)}
+.btn-line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--bd)}
+.btn-line:hover{background:var(--sky);color:var(--a-blue)}
+.hero{color:var(--ink);background:linear-gradient(180deg,#fff 0%,var(--sky) 55%,var(--sky-2) 100%)}
+.hero .pat{opacity:.12}
+.hero .glow{background:radial-gradient(ellipse at 50% 100%,rgba(140,200,240,.35),transparent 65%)}
+.eyebrow{color:var(--a-plum);background:#fff;border:1px solid #e3c4dd;box-shadow:none}
+.eyebrow i{background:var(--a-plum)}
+.hero h1{color:var(--ink)}
+.hero .sub{color:var(--ink-2)}
+.hero .by{color:var(--a-gold)}
+.hero .by b{color:var(--ink)}
+.price{background:#fff;border:1px solid var(--bd);box-shadow:none;border-radius:var(--r)}
+.price b{color:var(--ink)}
+.price span{color:var(--muted)}
+.pay-icons span{background:#fff;border-color:var(--bd);color:var(--ink-2);border-radius:999px}
+.cover-stage::before{background:linear-gradient(180deg,#f2e2ef,#ddf1fa);border:1px solid var(--bd)}
+.cover{box-shadow:0 30px 60px -26px rgba(14,34,51,.45),0 0 0 6px #fff,0 0 0 7px var(--bd)}
+section{background:#fff}
+.tint,#inside{background:var(--sky)}
+.title[data-tag]::before{content:attr(data-tag);display:inline-block;font-size:13.5px;font-weight:700;
+  color:var(--a-blue);background:#fff;border:1px solid var(--bd);border-radius:999px;padding:3px 14px;margin-bottom:12px}
+.title h2{color:var(--ink)}
+.orn{color:var(--a-blue)}
+.orn::before,.orn::after{background:linear-gradient(90deg,transparent,var(--bd))}
+.orn i{background:var(--a-blue);box-shadow:0 0 0 3px var(--a-blue-bg)}
+.hadith{background:#fff;box-shadow:0 0 0 1px var(--bd)}
+.hadith::before,.hadith::after{border-color:var(--a-gold);opacity:.55}
+.hadith .lbl{color:var(--a-green)}
+.hadith blockquote{color:var(--ink)}
+.hadith cite{color:var(--muted)}
+.hook{color:var(--a-plum)}
+.features li{background:#fff;border:1px solid var(--bd);box-shadow:none;border-radius:var(--r);padding:20px 22px}
+.features li:hover{transform:translateY(-3px);box-shadow:0 16px 34px -22px rgba(14,34,51,.35);border-color:#bcd8ec}
+.features li .ic{flex:0 0 40px;height:40px;border-radius:50%}
+.features li p{color:var(--ink-2)}
+.features li:nth-child(1) .ic{background:var(--a-blue-bg);color:var(--a-blue)}
+.features li:nth-child(1) b{color:var(--a-blue)}
+.features li:nth-child(2) .ic{background:var(--a-green-bg);color:var(--a-green)}
+.features li:nth-child(2) b{color:var(--a-green)}
+.features li:nth-child(3) .ic{background:var(--a-gold-bg);color:var(--a-gold)}
+.features li:nth-child(3) b{color:var(--a-gold)}
+.features li:nth-child(4) .ic{background:var(--a-plum-bg);color:var(--a-plum)}
+.features li:nth-child(4) b{color:var(--a-plum)}
+.samples img{box-shadow:0 0 0 1px var(--bd);border-radius:18px}
+.samples figure:hover img{box-shadow:0 20px 40px -20px rgba(14,34,51,.4),0 0 0 1px #bcd8ec}
+.toc-all{background:#fff;border:1px solid var(--bd);border-radius:var(--r)}
+.toc-all summary{color:var(--a-blue)}
+.toc-all .n{color:var(--a-gold)}
+.faq details{background:#fff;box-shadow:none;border:1px solid var(--bd);border-radius:var(--r-sm)}
+.faq details[open]{box-shadow:none;border-color:#9fd8f2}
+.faq summary{color:var(--ink)}
+.faq summary .sg::before,.faq summary .sg::after{background:var(--a-blue)}
+.faq .a{color:var(--ink-2);border-top-color:var(--bd)}
+.faq .a a{color:var(--a-blue);border-bottom-color:var(--a-blue)}
+.dark{background:linear-gradient(180deg,#0a2238 0%,#123453 100%);color:#eaf2f8}
+.final .pat{opacity:.18}
+.final .kicker{background:none;-webkit-background-clip:initial;background-clip:initial;color:#fff}
+.final .price{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+.final .price b{color:#fff}
+.final .price span{color:rgba(234,242,248,.68)}
+.final img{box-shadow:0 30px 60px -24px rgba(0,0,0,.6),0 0 0 5px rgba(255,255,255,.1),0 0 0 6px rgba(140,200,240,.45)}
+footer{background:#0a2238;color:rgba(234,242,248,.68);border-top:1px solid rgba(255,255,255,.1)}
+footer .fb{color:#e3c489}
+footer a{color:#8cc8f0;border-bottom-color:rgba(140,200,240,.4)}
+footer a:hover{color:#fff}
+footer .cr{color:#7f8e9c}
+.mbar{background:rgba(255,255,255,.97);border-top:1px solid var(--bd);box-shadow:0 -10px 30px -18px rgba(14,34,51,.4)}
+.mbar .t{color:var(--ink-2)}
+.mbar .t b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -538,7 +626,7 @@ body{font-family:Alexandria,Amiri,sans-serif;font-size:clamp(16px,2vw,17.5px);li
 
 <section id="about">
   <div class="wrap">
-    <div class="title rv">
+    <div class="title rv" data-tag="المحتوى">
       <h2>في هذا الكتاب</h2>
       <div class="orn" aria-hidden="true"><i></i></div>
           </div>
@@ -565,7 +653,7 @@ body{font-family:Alexandria,Amiri,sans-serif;font-size:clamp(16px,2vw,17.5px);li
 
 <section id="inside">
   <div class="wrap">
-    <div class="title rv">
+    <div class="title rv" data-tag="معاينة">
       <h2>تصفّح من الداخل</h2>
       <div class="orn" aria-hidden="true"><i></i></div>
           </div>
@@ -583,7 +671,7 @@ body{font-family:Alexandria,Amiri,sans-serif;font-size:clamp(16px,2vw,17.5px);li
 
 <section id="faq">
   <div class="wrap">
-    <div class="title rv">
+    <div class="title rv" data-tag="مساعدة">
       <h2>أسئلة شائعة</h2>
       <div class="orn" aria-hidden="true"><i></i></div>
     </div>
