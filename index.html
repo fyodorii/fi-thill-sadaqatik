@@ -49,12 +49,16 @@
 <meta property="og:type" content="book">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="img/cover.jpg">
-<link rel="preload" href="fonts/amiri-arabic-400-normal.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="fonts/aref-ruqaa-arabic-700-normal.woff" as="font" type="font/woff" crossorigin>
-<script>document.documentElement.className+=' js';</script>
+<link rel="preload" href="fonts/alexandria-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/alexandria-arabic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+document.documentElement.classList.add('js');
+/* إن تعطّل السكربت لأي سبب تظهر الأقسام المخفية بدل أن تبقى فارغة */
+addEventListener('error',()=>document.documentElement.classList.remove('js'));
+</script>
 <style>
-@font-face{font-family:Amiri;src:url(fonts/amiri-arabic-400-normal.woff) format("woff");font-weight:400;font-display:swap}
-@font-face{font-family:Amiri;src:url(fonts/amiri-arabic-700-normal.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:Amiri;src:url(fonts/amiri-arabic-400-normal.woff) format("woff");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:Amiri;src:url(fonts/amiri-arabic-700-normal.woff) format("woff");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 @font-face{font-family:Alexandria;src:url(fonts/alexandria-arabic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 @font-face{font-family:Alexandria;src:url(fonts/alexandria-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Alexandria;src:url(fonts/alexandria-arabic-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
@@ -89,7 +93,8 @@ img,video{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,p,ul{margin:0}
 ::selection{background:var(--gold-lt);color:var(--deep)}
-:focus-visible{outline:2.5px solid var(--gold);outline-offset:3px;border-radius:4px}
+:focus-visible{outline:2.5px solid var(--a-blue);outline-offset:3px}
+:is(.dark,footer,.lb) :focus-visible{outline-color:var(--gold-lt)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,32px)}
 .narrow{max-width:800px}
 .ruqaa{font-family:Ruqaa,Amiri,serif;font-weight:700}
@@ -103,6 +108,7 @@ h1,h2,h3,p,ul{margin:0}
   .js .rv{opacity:1;transform:none;transition:none}
   *{animation:none!important}
 }
+@media print{.js .rv{opacity:1;transform:none;transition:none}.top,.mbar{display:none}}
 
 /* ---------- buttons ---------- */
 .btn{
@@ -125,7 +131,7 @@ h1,h2,h3,p,ul{margin:0}
 .btn-gold:hover::after{transform:translateX(120%)}
 .btn-line{background:transparent;color:var(--gold-lt);box-shadow:inset 0 0 0 1.5px var(--gold)}
 .btn-line:hover{background:rgba(201,165,92,.12);color:#fff;transform:translateY(-2px)}
-.btn-sm{padding:9px 22px;font-size:16px}
+.btn-sm{padding:9px 22px;font-size:16px;min-height:44px}
 
 /* ---------- header ---------- */
 .top{
@@ -198,7 +204,7 @@ h1,h2,h3,p,ul{margin:0}
   .hero .wrap{grid-template-columns:1.05fr .95fr}
   .hero-txt{text-align:start;order:-1}
   .hero .sub,.note{margin-inline:0}
-  .price,.pay-icons,.buy{justify-content:flex-start;margin-inline:0}
+  .hero :is(.price,.pay-icons,.buy){justify-content:flex-start;margin-inline:0}
   .cover{width:min(32vw,348px)}
 }
 
@@ -227,8 +233,8 @@ section{padding:var(--sp) 0;position:relative}
   background:linear-gradient(165deg,#fffdf8,#f9f3e5);border-radius:var(--r);
   box-shadow:var(--shadow),0 0 0 1px var(--line)}
 .hadith::before,.hadith::after{content:"";position:absolute;width:38px;height:38px;border:2px solid var(--gold);opacity:.75}
-.hadith::before{inset-block-start:12px;inset-inline-start:12px;border-inline-end:0;border-block-end:0;border-start-start-radius:6px}
-.hadith::after{inset-block-end:12px;inset-inline-end:12px;border-inline-start:0;border-block-start:0;border-end-end-radius:6px}
+.hadith::before{inset-block-end:12px;inset-inline-start:12px;border-inline-end:0;border-block-start:0;border-end-start-radius:16px}
+.hadith::after{inset-block-end:12px;inset-inline-end:12px;border-inline-start:0;border-block-start:0;border-end-end-radius:16px}
 .hadith .lbl{color:var(--gold-dp);font-weight:700;font-size:16.5px;letter-spacing:.5px}
 .hadith blockquote{margin:14px 0 12px;font-weight:700;color:var(--emerald);
   font-size:clamp(23px,5vw,33px);line-height:1.65}
@@ -283,6 +289,11 @@ section{padding:var(--sp) 0;position:relative}
   transition:transform .35s ease,box-shadow .35s ease}
 .samples figure:hover img{transform:translateY(-6px) scale(1.015);
   box-shadow:0 24px 46px -18px rgba(19,84,63,.4),0 0 0 1px var(--gold)}
+@media(min-width:1000px){
+  .samples{overflow:visible}
+  .samples figure{width:calc((100% - 72px)/5)}
+  .hint .swipe{display:none}
+}
 .samples figcaption{text-align:center;font-size:15px;color:var(--muted);margin-top:10px}
 .hint{text-align:center;color:var(--muted);font-size:15px}
 
@@ -303,11 +314,11 @@ section{padding:var(--sp) 0;position:relative}
 .faq summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:14px;
   padding:16px 20px;font-weight:700;color:var(--emerald);font-size:17.5px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary .sg{margin-inline-start:auto;flex:0 0 auto;width:20px;height:20px;position:relative}
-.faq summary .sg::before,.faq summary .sg::after{content:"";position:absolute;inset-block-start:9px;inset-inline-start:2px;
+:is(.faq,.toc-all) summary .sg{margin-inline-start:auto;flex:0 0 auto;width:20px;height:20px;position:relative}
+:is(.faq,.toc-all) summary .sg::before,:is(.faq,.toc-all) summary .sg::after{content:"";position:absolute;inset-block-start:9px;inset-inline-start:2px;
   width:16px;height:2px;background:var(--gold-dp);border-radius:2px;transition:transform .3s}
-.faq summary .sg::after{transform:rotate(90deg)}
-.faq details[open] summary .sg::after{transform:rotate(0)}
+:is(.faq,.toc-all) summary .sg::after{transform:rotate(90deg)}
+:is(.faq details,.toc-all)[open] summary .sg::after{transform:rotate(0)}
 .faq .a{margin:0 20px 18px;padding-top:14px;color:var(--ink-2);line-height:1.85;
   border-top:1px solid var(--line)}
 .faq .a a{color:var(--gold-dp);font-weight:700;border-bottom:1px solid var(--gold);padding-bottom:1px}
@@ -324,7 +335,7 @@ section{padding:var(--sp) 0;position:relative}
 .final .kicker{font-family:Ruqaa,serif;font-size:clamp(26px,6vw,40px);line-height:1.5;
   background:linear-gradient(175deg,#fff8e7,var(--gold));-webkit-background-clip:text;background-clip:text;
   color:transparent;padding-bottom:.08em;max-width:24ch;margin-inline:auto}
-.final .price{margin:20px 0 20px}
+.final .price{margin-block:20px}
 
 /* ---------- footer ---------- */
 footer{background:#051a16;color:#90aaa0;text-align:center;font-size:15.5px;
@@ -341,13 +352,14 @@ footer .cr{margin-top:16px;font-size:14px;color:#859e93}
   padding:11px clamp(14px,4vw,20px) calc(11px + env(safe-area-inset-bottom));
   background:rgba(8,48,42,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   border-top:1px solid var(--line-dk);box-shadow:0 -10px 30px -14px rgba(0,0,0,.6);
-  transform:translateY(130%);transition:transform .35s cubic-bezier(.2,.7,.3,1)}
-.mbar.show{transform:none}
+  transform:translateY(130%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.7,.3,1),visibility 0s .35s}
+.mbar.show{transform:none;visibility:visible;transition-delay:0s}
 .mbar .t{color:#cfe0d8;font-size:14px;line-height:1.4;flex:1;min-width:0}
 .mbar .t b{display:block;color:var(--gold-lt);font-size:17px;font-family:Ruqaa,serif;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mbar .btn{padding:12px 24px;font-size:17px;flex:0 0 auto}
 @media(min-width:900px){.mbar{display:none}}
+@media(max-width:899px){html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}}
 
 /* ---------- lightbox ---------- */
 .lb{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;
@@ -359,10 +371,12 @@ footer .cr{margin-top:16px;font-size:14px;color:#859e93}
   background:rgba(255,255,255,.08);border:1px solid var(--line-dk);border-radius:999px;
   width:46px;height:46px;font-size:24px;line-height:1;display:grid;place-items:center;
   font-family:inherit;transition:background .2s,color .2s}
-.lb .x:hover,.lb .pv:hover,.lb .nx:hover{background:rgba(201,165,92,.25);color:#fff}
+/* خلفية معتمة لأن السهمين يقعان فوق صفحة بيضاء، وltr كي لا ينقلب ‹ و› في سياق rtl */
+.lb .pv,.lb .nx{direction:ltr;background:var(--maroon-dk)}
+.lb .x:hover,.lb .pv:hover,.lb .nx:hover{background:var(--maroon);color:#fff}
 .lb .x{inset-block-start:16px;inset-inline-end:16px}
-.lb .pv{inset-inline-start:14px;inset-block-start:50%;transform:translateY(-50%)}
-.lb .nx{inset-inline-end:14px;inset-block-start:50%;transform:translateY(-50%)}
+.lb .pv{right:14px;inset-block-start:50%;transform:translateY(-50%)}
+.lb .nx{left:14px;inset-block-start:50%;transform:translateY(-50%)}
 .lb .cnt{position:absolute;inset-block-end:18px;inset-inline:0;text-align:center;color:#a9c3b7;font-size:15px}
 .soon{opacity:.55;pointer-events:none;cursor:default}
 
@@ -421,7 +435,6 @@ body{background:
 .hero .by b{color:var(--deep)}
 .price{background:#fffdf8;border:1px solid var(--line);border-radius:18px;
   box-shadow:var(--shadow);padding:16px 22px;width:fit-content;margin-inline:auto}
-@media(min-width:880px){.price{margin-inline:0}}
 .price b{color:var(--emerald);text-shadow:none}
 .price span{color:var(--muted)}
 .pay-icons span{color:var(--ink-2);background:#fffdf8;border-color:var(--line)}
@@ -469,10 +482,10 @@ img,video{height:auto}
 .samples img{height:auto}
 .video-box{line-height:0}
 .video-box video{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;display:block}
-.toc-all{max-width:640px;margin:22px auto 0;border:1px solid var(--gold);border-radius:var(--r);padding:12px 18px;background:rgba(255,255,255,.5)}
-.toc-all summary{cursor:pointer;font-weight:700;color:var(--emerald);list-style:none;display:flex;justify-content:space-between;align-items:center}
+.toc-all{max-width:640px;margin:22px auto 0;border:1px solid var(--gold);border-radius:var(--r);scroll-margin-top:104px;background:rgba(255,255,255,.5)}
+.toc-all summary{cursor:pointer;padding:12px 18px;border-radius:inherit;font-weight:700;color:var(--emerald);list-style:none;display:flex;justify-content:space-between;align-items:center}
 .toc-all summary::-webkit-details-marker{display:none}
-.toc-all ol{list-style:none;margin:12px 0 4px;padding:0;display:grid;gap:6px}
+.toc-all ol{list-style:none;margin:0;padding:4px 18px 16px;display:grid;gap:6px}
 .toc-all li{display:flex;gap:10px;align-items:baseline}
 .toc-all .n{color:var(--gold);min-width:1.4em;text-align:center;font-weight:700}
 
@@ -484,11 +497,11 @@ body{font-family:Alexandria,Amiri,sans-serif;font-size:clamp(16px,2vw,17.5px);li
 .final .kicker{font-size:clamp(23px,5vw,34px)}
 .price b{font-family:Alexandria,sans-serif;font-weight:800}
 .btn,button{font-weight:700}
-.hadith blockquote{font-family:Amiri,serif}
+.hadith blockquote{font-family:Amiri,Alexandria,serif}
 
 /* ---------- colors & cards (inspired by athkarapp.com) ---------- */
 :root{
-  --ink:#0e2233;--ink-2:#47596a;--muted:#6f8193;
+  --ink:#0e2233;--ink-2:#47596a;--muted:#566778;
   --sky:#f2f9fe;--sky-2:#d3ecfb;--bd:#d5e6f2;
   --a-blue:#006f96;--a-blue-bg:#ddf1fa;--a-green:#2f7a4c;--a-green-bg:#e0f1e6;
   --a-gold:#8a6420;--a-gold-bg:#f6ead2;--a-plum:#9a4f8e;--a-plum-bg:#f2e2ef;
@@ -555,7 +568,7 @@ section{background:#fff}
 .faq details{background:#fff;box-shadow:none;border:1px solid var(--bd);border-radius:var(--r-sm)}
 .faq details[open]{box-shadow:none;border-color:#9fd8f2}
 .faq summary{color:var(--ink)}
-.faq summary .sg::before,.faq summary .sg::after{background:var(--a-blue)}
+:is(.faq,.toc-all) summary .sg::before,:is(.faq,.toc-all) summary .sg::after{background:var(--a-blue)}
 .faq .a{color:var(--ink-2);border-top-color:var(--bd)}
 .faq .a a{color:var(--a-blue);border-bottom-color:var(--a-blue)}
 .dark{background:linear-gradient(180deg,#0a2238 0%,#123453 100%);color:#eaf2f8}
@@ -594,6 +607,7 @@ footer .fb{font-size:22px}
 .mbar .t b{font-size:16px}
 .hero h1::after{background:linear-gradient(90deg,#8a6d3b,#b89b6a)}
 .hero h1{line-height:1.6;padding-top:.12em;margin-top:4px}
+@media(min-width:880px){.hero h1{font-size:clamp(46px,5.4vw,64px)}}
 .eyebrow{margin-bottom:22px}
 .price b{line-height:1.5;padding-top:.08em}
 </style>
@@ -612,6 +626,7 @@ footer .fb{font-size:22px}
   </div>
 </header>
 
+<main>
 <div class="hero" id="buy">
   <div class="pat" aria-hidden="true"></div>
   <div class="glow" aria-hidden="true"></div>
@@ -642,7 +657,7 @@ footer .fb{font-size:22px}
     </div>
     <p class="hook rv">ماذا لو كان ظلُّك يوم القيامة على قدر صدقتك اليوم؟</p>
     <div class="video-box rv" style="max-width:270px;margin:24px auto 0;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-lg),0 0 0 1px var(--gold)">
-      <video src="media/promo.mp4?v=4" poster="media/video-poster.jpg?v=4" controls playsinline preload="metadata" width="720" height="1280" style="width:100%;background:var(--deep)"></video>
+      <video aria-label="الفيديو التعريفي بكتاب في ظلّ صدقتك" src="media/promo.mp4?v=4" poster="media/video-poster.jpg?v=4" controls playsinline preload="metadata" width="720" height="1280" style="width:100%;background:var(--deep)"></video>
     </div>
   </div>
 </section>
@@ -687,7 +702,7 @@ footer .fb{font-size:22px}
       <figure><img src="img/page-15.jpg" alt="بداية الفصل الثالث" loading="lazy" width="595" height="842"><figcaption>الفصل الثالث</figcaption></figure>
       <figure><img src="img/back.jpg" alt="الغلاف الخلفي" loading="lazy" width="595" height="842"><figcaption>الغلاف الخلفي</figcaption></figure>
     </div>
-    <p class="hint">اسحب لمشاهدة المزيد، واضغط على الصفحة لتكبيرها</p>
+    <p class="hint"><span class="swipe">اسحب لمشاهدة المزيد. </span>اضغط على الصفحة لتكبيرها</p>
     <details class="toc-all rv" id="toc"><summary>عرض فهرس الكتاب<span class="sg" aria-hidden="true"></span></summary><ol><li><span class="n">◆</span>المقدمة</li><li><span class="n">١</span>الصدقة.. معناها ومنزلتها</li><li><span class="n">٢</span>فضائل الصدقة في القرآن الكريم</li><li><span class="n">٣</span>فضائل الصدقة في السنة النبوية</li><li><span class="n">٤</span>أبواب الصدقة.. لكلِّ واحدٍ منّا باب</li><li><span class="n">٥</span>آداب الصدقة وشروط قبولها</li><li><span class="n">٦</span>مواقف من حياة المتصدقين</li><li><span class="n">٧</span>ثمرات الصدقة في الدنيا والآخرة</li><li><span class="n">◆</span>توصيات عملية: عشر خطوات</li><li><span class="n">◆</span>الخاتمة، والمصادر والمراجع</li></ol></details>
   </div>
 </section>
@@ -718,6 +733,7 @@ footer .fb{font-size:22px}
     <div class="buy js-buttons rv"><a class="btn btn-gold" href="https://youefoi.gumroad.com/l/xatajj" data-gumroad-overlay-checkout="true">اشترِ الكتاب الآن</a></div>
   </div>
 </section>
+</main>
 
 <footer>
   <span class="fb">في ظلّ صدقتك</span>
@@ -740,7 +756,9 @@ footer .fb{font-size:22px}
 </div>
 
 <script>
-/* ======== الإعدادات: عدّل هنا فقط ======== */
+/* ======== الإعدادات ========
+   عند تغيير السعر أو رابط Gumroad عدّل أيضًا: "price" و"url" في البيانات المنظّمة (JSON-LD) أعلى الصفحة،
+   والقيم المكتوبة في الأزرار والأسعار داخل الصفحة (تظهر لمن عطّل جافاسكربت). */
 const CONFIG = {
   price: "٢٥ ريالًا",                  // السعر كما يظهر في الموقع
   gumroad: "https://youefoi.gumroad.com/l/xatajj",                      // رابط منتج Gumroad، مثل https://NAME.gumroad.com/l/sadaqa
@@ -768,7 +786,8 @@ document.querySelector('.js-icons').innerHTML = uniq.map(m => `<span>${m}</span>
 if (uniq.length) document.querySelector('.js-faq-pay').textContent = 'يمكنك الدفع عبر: ' + uniq.join('، ') + '.';
 if (CONFIG.email) document.querySelectorAll('.js-mail').forEach(a => { a.href = 'mailto:' + CONFIG.email; if (a.textContent === 'البريد') a.textContent = CONFIG.email; });
 if (CONFIG.gumroad) { const s = document.createElement('script'); s.src = 'https://gumroad.com/js/gumroad.js'; document.body.appendChild(s); }
-document.getElementById('y').textContent = new Date().getFullYear();
+const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+document.getElementById('y').textContent = ar(new Date().getFullYear());
 
 /* ---- الهيدر عند التمرير ---- */
 const hdr = document.getElementById('top');
@@ -805,6 +824,13 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
   sweep();
 }
 
+/* ---- رابط الفهرس يفتح القائمة المطوية قبل الانتقال إليها ---- */
+const toc = document.getElementById('toc');
+const openToc = () => { if (location.hash === '#toc') toc.open = true; };
+document.querySelectorAll('a[href="#toc"]').forEach(a => a.addEventListener('click', () => { toc.open = true; }));
+addEventListener('hashchange', openToc);
+openToc();
+
 /* ---- معاينة الصفحات ---- */
 const lb = document.getElementById('lb'),
       lbImg = lb.querySelector('img'),
@@ -816,7 +842,6 @@ function show(i) {
   at = (i + shots.length) % shots.length;
   lbImg.src = shots[at].src;
   lbImg.alt = shots[at].alt;
-  const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
   lbCnt.textContent = `${ar(at + 1)} من ${ar(shots.length)}`;
 }
 function open_(i) { lastFocus = document.activeElement; show(i); lb.classList.add('on'); document.body.style.overflow = 'hidden'; lb.querySelector('.x').focus(); }
