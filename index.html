@@ -657,7 +657,7 @@ footer .fb{font-size:22px}
     </div>
     <p class="hook rv">ماذا لو كان ظلُّك يوم القيامة على قدر صدقتك اليوم؟</p>
     <div class="video-box rv" style="max-width:270px;margin:24px auto 0;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-lg),0 0 0 1px var(--gold)">
-      <video aria-label="الفيديو التعريفي بكتاب في ظلّ صدقتك" src="media/promo.mp4?v=4" poster="media/video-poster.jpg?v=4" controls playsinline preload="metadata" width="720" height="1280" style="width:100%;background:var(--deep)"></video>
+      <video aria-label="الفيديو التعريفي بكتاب في ظلّ صدقتك" src="media/promo.mp4?v=4" poster="media/video-poster.jpg?v=4" controls playsinline preload="metadata" width="720" height="1280" style="width:100%;background:var(--deep)"><track kind="captions" src="media/promo.ar.vtt?v=1" srclang="ar" label="العربية"></video>
     </div>
   </div>
 </section>
@@ -744,7 +744,7 @@ footer .fb{font-size:22px}
 
 <div class="mbar" id="mbar">
   <div class="t"><b>في ظلّ صدقتك</b><span><span class="js-price">٢٥ ريالًا</span> · PDF فوري</span></div>
-  <a class="btn btn-gold" href="#buy">اشترِ الآن</a>
+  <a class="btn btn-gold js-buy" href="https://youefoi.gumroad.com/l/xatajj" data-gumroad-overlay-checkout="true">اشترِ الآن</a>
 </div>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="معاينة الصفحة">
@@ -780,6 +780,11 @@ if (CONFIG.gumroad) {
 }
 if (!btns.length) btns.push('<span class="btn btn-gold soon">البيع يبدأ قريبًا</span>');
 document.querySelectorAll('.js-buttons').forEach(e => e.innerHTML = btns.join(''));
+/* زر الشريط السفلي: يفتح الدفع مباشرة، وإن تعددت طرق الدفع أو لم تُضبط يعود إلى أعلى الصفحة للاختيار */
+document.querySelectorAll('.js-buy').forEach(a => {
+  if (CONFIG.gumroad && !CONFIG.moyasar) a.href = CONFIG.gumroad;
+  else { a.href = '#buy'; a.removeAttribute('data-gumroad-overlay-checkout'); }
+});
 
 const uniq = [...new Set(methods)];
 document.querySelector('.js-icons').innerHTML = uniq.map(m => `<span>${m}</span>`).join('');
